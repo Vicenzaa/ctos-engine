@@ -1,0 +1,54 @@
+# ============================================================
+# CTOS Engine - Default Configuration
+# ============================================================
+
+app:
+  name: "CTOS"
+  version: "0.1.0"
+  log_level: "INFO"
+  use_case: "nagorno_karabakh"  # Primary use case for backtesting
+
+# ---------- NEURAL MODELS ----------
+model:
+  dino:
+    model_name: "vit_large_patch14_dinov2.lvd142m"
+    freeze: true
+    embedding_dim: 1024
+  gnn:
+    node_input_dim: 128
+    edge_input_dim: 64
+    hidden_dim: 256
+    num_layers: 4
+    embedding_dim: 512
+  temporal:
+    input_dim: 64
+    hidden_dim: 256
+    num_heads: 8
+    num_layers: 3
+    embedding_dim: 256
+
+# ---------- KNOWLEDGE GRAPH ----------
+neo4j:
+  uri: "${oc.env:NEO4J_URI}"
+  user: "${oc.env:NEO4J_USER}"
+  password: "${oc.env:NEO4J_PASSWORD}"
+  database: "${oc.env:NEO4J_DATABASE}"
+
+# ---------- AGENTS ----------
+agents:
+  data_collection:
+    enabled: true
+    interval_minutes: 30
+  alert_manager:
+    enabled: true
+    point_of_no_return_threshold: 0.85
+
+# ---------- ONTOLOGY ----------
+ontology:
+  temporal_horizon: "medium"  # short, medium, long
+
+# ---------- XAI (Explainability) ----------
+xai:
+  generate_counterfactuals: true
+  expose_uncertainty: true
+  reasoning_trace_depth: 5
